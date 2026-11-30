@@ -4,8 +4,14 @@ export type Project = {
   description: string;
   image: string;
   alt: string;
-  url: string;
-  host: string;
+  /* Absent when the build has no public deployment to open. Every card that
+     has one links out; one that does not must not offer a dead click. */
+  url?: string;
+  host?: string;
+  /* Account a visitor can sign into the demo with. Printed only when there is a
+     url to take it to, and in the exact case it was typed — a password shown in
+     uppercase no longer works. */
+  login?: { email: string; password: string };
 };
 
 /* The four live builds, in the order home shows them. Plain data with no icons
@@ -45,7 +51,8 @@ export const projects: Project[] = [
     description: "Business management for construction and interior projects — jobs, clients, cash in and out, labour, vendors and reports in one workspace, installable from the browser.",
     image: "/projects/arch-erp.jpg",
     alt: "Arch ERP dashboard: a dark sidebar listing projects, customers, cash in and out, labour, contractors and vendors, beside an Operations Overview with four summary cards, a cash flow chart and a budget panel.",
-    url: "https://arch-demo-inky.vercel.app/login",
-    host: "arch-demo-inky.vercel.app",
+    url: "https://arch-demo-lovat.vercel.app/login",
+    host: "arch-demo-lovat.vercel.app",
+    login: { email: "owner@archhome.pk", password: "Owner@123" },
   },
 ];

@@ -33,7 +33,7 @@ export default function Home() {
           <HeroVisual />
           <div className="hero-copy page-wrap">
             <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" /> Independent product engineering studio</p>
-            <h1 id="hero-title">Let’s build<br /><span>what’s next</span></h1>
+            <h1 id="hero-title">Best software<br /><span>company</span></h1>
             <p className="hero-intro">We turn ambitious ideas into useful, beautifully made digital products.</p>
             <HeroActions />
           </div>

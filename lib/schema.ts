@@ -128,8 +128,9 @@ export function servicesListNode(): Node {
   };
 }
 
-/* The live builds, each pointing at the product running today — a crawler can
-   follow the claim and see the software working. */
+/* The live builds: each one that runs in public points at the product a crawler
+   can follow and see working. A build shown by invitation has no address to
+   publish, so it is described without one rather than with an empty field. */
 export function projectsListNode(): Node {
   return {
     "@type": "ItemList",
@@ -144,8 +145,7 @@ export function projectsListNode(): Node {
         applicationCategory: "BusinessApplication",
         description: project.description,
         image: absolute(project.image),
-        url: project.url,
-        sameAs: project.url,
+        ...(project.url ? { url: project.url, sameAs: project.url } : {}),
         publisher: { "@id": ORG_ID },
       },
     })),

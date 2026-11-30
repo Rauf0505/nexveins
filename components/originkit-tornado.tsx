@@ -884,6 +884,8 @@ function createVortex(
   let flow = 0;
   let strandClock = 0;
   let heldFrame = false;
+  let idle = false;
+  let inView = true;
   let tick = 0;
   let lastTime = performance.now();
 
@@ -1060,6 +1062,12 @@ function createVortex(
   }
 
   function step(now: number) {
+    // Parked: the canvas cannot be seen, so the loop is cancelled outright
+    // rather than self-scheduling an early return.
+    if (idle) {
+      frame = 0;
+      return;
+    }
     frame = requestAnimationFrame(step);
     const cfg = cfgRef.current;
     const dt = Math.min((now - lastTime) / 1000, 0.04);
@@ -1171,8 +1179,40 @@ function createVortex(
     renderer.render(scene, camera);
   }
 
+  // Off-screen or hidden tab => no frames. The margin re-arms the loop a
+  // little before the canvas is visible again, so the first frame the visitor
+  // sees is already current.
+  function applyIdle() {
+    const next = !inView || document.hidden;
+    if (next === idle) return;
+    idle = next;
+    if (idle) {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      return;
+    }
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+  }
+
+  const onTabVisibility = () => applyIdle();
+  const idleGate = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[entries.length - 1];
+      inView = entry ? entry.isIntersecting : true;
+      applyIdle();
+    },
+    { rootMargin: "160px 0px" }
+  );
+
   build();
   observer.observe(container);
+  idleGate.observe(container);
+  document.addEventListener("visibilitychange", onTabVisibility);
   lastTime = performance.now();
   frame = requestAnimationFrame(step);
 
@@ -1182,7 +1222,10 @@ function createVortex(
     },
     dispose() {
       cancelAnimationFrame(frame);
+      frame = 0;
       observer.disconnect();
+      idleGate.disconnect();
+      document.removeEventListener("visibilitychange", onTabVisibility);
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("pointercancel", onPointerLeave);

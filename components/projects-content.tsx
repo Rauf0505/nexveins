@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { PageNav } from "@/components/page-nav";
 import { PageFooter } from "@/components/page-footer";
 import { ContactSection } from "@/components/contact-section";
 import { Reveal } from "@/components/reveal";
-import { projects } from "@/content/projects";
+import { LoginAccount } from "@/components/login-account";
+import { projects, type Project } from "@/content/projects";
 
 export function ProjectsContent() {
   return (
@@ -37,23 +38,36 @@ export function ProjectsContent() {
             <Reveal className="pj-list" delay={0.08}>
               {projects.map((project, index) => (
                 <article className="pj-row" key={project.name}>
-                  <a
-                    className="pj-thumb"
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.name} on ${project.host}`}
-                  >
-                    <Image src={project.image} alt={project.alt} fill sizes="(max-width: 760px) 88vw, 560px" />
-                    <span className="pj-thumb-index">{String(index + 1).padStart(2, "0")}</span>
-                  </a>
+                  {project.url ? (
+                    <a
+                      className="pj-thumb"
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.name} on ${project.host}`}
+                    >
+                      <Thumb project={project} index={index} />
+                    </a>
+                  ) : (
+                    /* No public deployment to open, so the picture is not a link. */
+                    <div className="pj-thumb">
+                      <Thumb project={project} index={index} />
+                    </div>
+                  )}
                   <div className="pj-body">
                     <h3>{project.name}</h3>
                     <p className="pj-tags">{project.tags}</p>
                     <p className="pj-description">{project.description}</p>
-                    <a className="pj-open" href={project.url} target="_blank" rel="noopener noreferrer">
-                      Open {project.host} <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
-                    </a>
+                    {project.url ? (
+                      <a className="pj-open" href={project.url} target="_blank" rel="noopener noreferrer">
+                        Open {project.host} <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <a className="pj-open" href="/contact">
+                        Request a walkthrough <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.url && project.login && <LoginAccount login={project.login} />}
                   </div>
                 </article>
               ))}
@@ -65,6 +79,15 @@ export function ProjectsContent() {
       </main>
 
       <PageFooter />
+    </>
+  );
+}
+
+function Thumb({ project, index }: { project: Project; index: number }) {
+  return (
+    <>
+      <Image src={project.image} alt={project.alt} fill sizes="(max-width: 760px) 88vw, 560px" />
+      <span className="pj-thumb-index">{String(index + 1).padStart(2, "0")}</span>
     </>
   );
 }

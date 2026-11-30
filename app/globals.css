@@ -210,7 +210,7 @@ button { color: inherit; }
 .work-heading > div { max-width: calc(100% - 390px - 4%); }
 /* Two plates per row, both shots drawn in full as soon as the row is on screen. */
 .project-stack { display: flex; flex-direction: column; gap: clamp(54px, 6.5vw, 112px); }
-.project-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 54px); }
+.project-row { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 54px); }
 .project-plate { display: grid; gap: 18px; }
 .plate-media-link { display: block; }
 .plate-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--ink); box-shadow: 0 30px 70px rgb(2 8 20 / 38%); transition: transform .5s var(--curve), border-color .3s ease, box-shadow .5s var(--curve); }
@@ -221,6 +221,13 @@ button { color: inherit; }
 .plate-name h3 { margin: 0; font-size: clamp(33px, 3.7vw, 54px); line-height: .95; font-weight: 450; letter-spacing: -.07em; transition: color .3s ease; }
 .plate-arrow { display: inline-flex; flex: none; color: var(--accent); transition: transform .38s var(--curve); }
 .plate-note { margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.5; }
+/* The account a demo signs in with, printed in the exact case it was typed.
+   Chips keep the two values apart from the label and from each other, so
+   neither reads as part of the sentence above. */
+.login-account { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; }
+.login-account-label { color: var(--accent); font: 500 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.login-account code { padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--ink-raised); color: var(--paper); font: 500 13.5px/1.35 var(--font-mono); }
+.login-account-or { color: var(--muted); font: 400 13px/1 var(--font-mono); }
 /* The whole picture is the link, so the badge only has to say where it goes.
    It sits on top of a screenshot of unknown brightness, so its rest colours are
    fixed dark glass with a light ring rather than theme tokens — ServePilot's
@@ -523,6 +530,9 @@ button { color: inherit; }
   /* On a phone the plate is the only thing on its row, so it carries its own
      surface instead of reading as a loose column of text under a picture. */
   .project-plate { gap: 15px; padding: 13px; border: 1px solid var(--line); border-radius: 22px; background: var(--ink-raised); }
+  /* Two chips plus the label cannot share one 330px line, and breaking after
+     the slash orphans it. The label takes its own line, the pair stays whole. */
+  .login-account-label { flex: 0 0 100%; }
   .plate-name { gap: 11px; }
   .plate-name h3 { font-size: 36px; }
   .plate-open { right: 11px; bottom: 11px; }
